@@ -123,6 +123,7 @@ router ospf 1
  network 10.1.20.0 0.0.0.255 area 0
  network 10.1.99.0 0.0.0.255 area 0
  network 10.255.1.0 0.0.0.3 area 0
+ default-information originate
 !
 router rip
  version 2
@@ -132,9 +133,11 @@ router rip
  passive-interface GigabitEthernet6/0.20
  passive-interface GigabitEthernet6/0.99
  network 10.0.0.0
+ default-information originate
  no auto-summary
 !
 ip classless
+ip route 0.0.0.0 0.0.0.0 10.1.254.1 
 !
 ip flow-export version 9
 !
