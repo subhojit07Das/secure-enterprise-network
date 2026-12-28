@@ -36,6 +36,7 @@ no ipv6 cef
 !
 !
 !
+username admin secret <removed>
 !
 !
 !
@@ -45,6 +46,9 @@ no ipv6 cef
 !
 !
 !
+!
+ip ssh version 2
+ip domain-name lab.local
 !
 !
 !
@@ -142,6 +146,7 @@ ip route 0.0.0.0 0.0.0.0 10.1.254.1
 ip flow-export version 9
 !
 !
+access-list 10 permit 10.1.20.0 0.0.0.255
 !
 !
 !
@@ -156,7 +161,9 @@ line con 0
 line aux 0
 !
 line vty 0 4
- login
+ access-class 10 in
+ login local
+ transport input ssh
 !
 !
 !
